@@ -9,14 +9,17 @@
 
 ## About this project
 
-Meteora Music Mobile is a Kotlin Multiplatform / Compose Multiplatform project
-for iOS. Its iOS build is based on the Android build in an attempt to combine
-both apps into a shared codebase, making development easier and the experience
-more unified across platforms.
+Meteora Music Mobile is the unified home for both builds:
 
-Meteora Music Mobile is based on **Meteora Music Android**. Once the iOS build
-is complete, Meteora Music Android will be deprecated — it is the same project
-continuing under a new unified name and platform.
+- **iOS** — the Kotlin Multiplatform / Compose Multiplatform project at the
+  repository root (`shared/`, `iosApp/`)
+- **Android** — the Meteora Music Android source in [`android/`](android/)
+
+The iOS build is based on the Android build in an attempt to combine both apps
+into a shared codebase, making development easier and the experience more
+unified across platforms. The old **Meteora Music Android** GitHub repository is
+archived; its source has been moved into [`android/`](android/). It is the same
+project continuing under a new unified name and platform.
 
 The current iOS app is codenamed **Beta** and appears on-device as
 **Meteora Music Beta**. It uses its own bundle ID
@@ -108,12 +111,28 @@ On first launch, allow **Local Network** access when iOS asks — it is needed t
 reach a Jellyfin server on your LAN. The app connects to your Jellyfin server at
 sign-in.
 
+## Building for Android
+
+The Meteora Music Android source is the standalone Gradle project in
+[`android/`](android/). From the repository root:
+
+```sh
+cd android
+./gradlew :app:assembleDebug
+```
+
+The APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`.
+See [`android/README.md`](android/README.md) for the Android project details.
+
 ## Current state
 
 The Beta includes the shared Jellyfin client, library and session state, queue
 and queue-restore support, AVPlayer playback, lock-screen/Control Center
 controls, Search, Settings, the What’s New/update flow, snowfall, and the Santa
 minigame. Core flows have been exercised in the iOS Simulator.
+
+The [`android/`](android/) folder contains the same Meteora Music Android
+source that produced the existing `Meteora.Music.1.6.3.apk` Android release.
 
 The update check currently uses the Android GitHub release feed, and the app is
 not yet ready for general use. Bug reports are very welcome while this project
