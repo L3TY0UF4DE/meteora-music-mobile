@@ -1,5 +1,6 @@
 package com.thomaswiebe.jellytune.data
 
+import com.thomaswiebe.jellytune.core.AppInfo
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -11,9 +12,11 @@ import io.ktor.client.HttpClient
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.request.request
 import io.ktor.client.request.setBody
+import io.ktor.client.request.header
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.ContentType
 import io.ktor.http.HttpMethod
+import io.ktor.http.HttpHeaders
 import io.ktor.http.Url
 import io.ktor.http.contentType
 import io.ktor.http.encodeURLParameter
@@ -34,7 +37,7 @@ class JellyfinClient(
 ) {
     companion object {
         const val appName = "Meteora Music"
-        const val appVersion = "1.0"
+        val appVersion: String = AppInfo.VERSION_NAME
 
         val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
 
@@ -49,11 +52,15 @@ class JellyfinClient(
         private suspend fun send(
             method: HttpMethod,
             url: String,
-            body: String? = null
+            body: String? = null,
+            authorization: String? = null
         ): Pair<String, Int> {
             try {
                 val response = sharedClient.request(url) {
                     this.method = method
+                    if (authorization != null) {
+                        header(HttpHeaders.Authorization, authorization)
+                    }
                     if (body != null) {
                         contentType(ContentType.Application.Json)
                         setBody(body)
@@ -79,7 +86,8 @@ class JellyfinClient(
             val (data, status) = send(
                 HttpMethod.Post,
                 "$base/Users/AuthenticateByName",
-                json.encodeToString(AuthPayload(username.trim(), password))
+                json.encodeToString(AuthPayload(username.trim(), password)),
+                authorization = client.authorizationHeader
             )
 
             if (status == 401 || status == 400) throw JellyfinError.Unauthorized
@@ -323,7 +331,7 @@ class JellyfinClient(
         else "$baseURL/$path?" + query.joinToString("&") { (k, v) ->
             "${k.encodeURLParameter()}=${v.encodeURLParameter()}"
         }
-        return decode(send(HttpMethod.Get, url))
+        return decode(send(HttpMethod.Get, url, authorization = authorizationHeader))
     }
 
     private suspend inline fun <reified T : Any> get(path: String, query: List<Pair<String, String>> = emptyList()): T {
@@ -336,7 +344,12 @@ class JellyfinClient(
     }
 
     private suspend fun post(path: String, body: String) {
-        val (_, status) = send(HttpMethod.Post, "$baseURL/$path", body)
+        val (_, status) = send(
+            HttpMethod.Post,
+            "$baseURL/$path",
+            body,
+            authorization = authorizationHeader
+        )
         if (status !in 200..299) throw JellyfinError.Http(status)
     }
 
