@@ -14,6 +14,10 @@ for iOS. Its iOS build is based on the Android build in an attempt to combine
 both apps into a shared codebase, making development easier and the experience
 more unified across platforms.
 
+Meteora Music Mobile is based on **Meteora Music Android**. Once the iOS build
+is complete, Meteora Music Android will be deprecated — it is the same project
+continuing under a new unified name and platform.
+
 The current iOS app is codenamed **Beta** and appears on-device as
 **Meteora Music Beta**. It uses its own bundle ID
 (`com.thomaswiebe.jellytune.beta`), so it can be installed alongside the stable
