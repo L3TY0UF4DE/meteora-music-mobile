@@ -1,3 +1,5 @@
+@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
+
 package com.thomaswiebe.jellytune.platform
 
 import androidx.compose.foundation.background
@@ -13,9 +15,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.viewinterop.UIKitView
+import androidx.compose.ui.interop.UIKitView as LegacyUIKitView
 import platform.AVKit.AVRoutePickerView
 
+@Suppress("DEPRECATION")
 @Composable
 actual fun AudioOutputPickerButton(modifier: Modifier) {
     Box(
@@ -25,7 +28,7 @@ actual fun AudioOutputPickerButton(modifier: Modifier) {
             .semantics { contentDescription = "Change audio output" },
         contentAlignment = Alignment.Center
     ) {
-        UIKitView(
+        LegacyUIKitView(
             factory = {
                 AVRoutePickerView().apply {
                     tintColor = platform.UIKit.UIColor.whiteColor
@@ -35,7 +38,8 @@ actual fun AudioOutputPickerButton(modifier: Modifier) {
                     opaque = false
                 }
             },
-            modifier = Modifier.size(26.dp)
+            modifier = Modifier.size(26.dp),
+            background = Color.Transparent
         )
     }
 }

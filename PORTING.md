@@ -15,7 +15,7 @@ Separate KMP iOS port of the Android app (`meteora-music-android`).
 - [x] Shared Jellyfin models (`commonMain`)
 - [x] Shared Jellyfin client (Ktor, commonMain)
 - [x] Shared LibraryStore
-- [x] Shared SessionStore (NSUserDefaults persistence)
+- [x] Shared SessionStore (Keychain persistence on iOS)
 - [x] Playback snapshot model/validation/store
 - [x] Lyrics parser/cache and Fmt time formatter
 - [x] Player controller/state (shared PlaybackEngine abstraction)
@@ -41,7 +41,7 @@ Separate KMP iOS port of the Android app (`meteora-music-android`).
 - [x] End-to-end playback: restore queue, advancing timer, Pause icon, automatic next-track
 - [x] iOS audio interruption/route-change handling
 - [x] Runtime verification of Search (query “aurora” → 1 album + 5 songs)
-- [ ] Runtime verification of queue editing, Settings and minigame
+- [x] Runtime verification: Settings page, Santa game dialog, QueueSheet/queue next
 
 ## Toolchain
 
