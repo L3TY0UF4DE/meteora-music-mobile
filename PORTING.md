@@ -35,7 +35,7 @@ Separate KMP iOS port of the Android app (`meteora-music-android`).
 - [x] iOS AVPlayer playback engine, settings, remote images, NSUserDefaults storage
 - [x] LaunchSplash + root launch flow (splash, holiday greeting, UpdateHost)
 - [x] iOS native audio-output picker (AVRoutePickerView)
-- [ ] iOS lock-screen / Control Center playback controls
+- [x] iOS lock-screen / Control Center playback controls
 - [x] Keychain-backed credential persistence (multiplatform-settings)
 - [x] Runtime login, Home/library load, Restore queue, Now Playing navigation
 - [ ] Finish end-to-end playback test (AVPlayer started before Simulator audio device stalled)

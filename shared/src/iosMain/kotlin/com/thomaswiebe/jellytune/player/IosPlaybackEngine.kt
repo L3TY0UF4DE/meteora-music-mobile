@@ -90,6 +90,7 @@ class IosPlaybackEngine internal constructor() : PlaybackEngine {
 
     private var volumeValue = 1f
     private var audioSessionConfigured = false
+    private val nowPlayingCenter by lazy { IosNowPlayingCenter(this) }
 
     // MARK: - Binding
 
@@ -108,6 +109,7 @@ class IosPlaybackEngine internal constructor() : PlaybackEngine {
                 PlayerController.setVolumeState(savedVolume)
                 configureAudioSession()
                 reporter.configure(SessionStore.client())
+                nowPlayingCenter.install()
             }
         }
         return this
@@ -438,6 +440,7 @@ class IosPlaybackEngine internal constructor() : PlaybackEngine {
             timeControl == AVPlayerTimeControlStatusPlaying
         val buffering = playWhenReady && !actuallyPlaying
         PlayerController.setPlayback(actuallyPlaying, buffering)
+        nowPlayingCenter.update()
 
         if (actuallyPlaying) {
             val position = PlayerController.position.value
