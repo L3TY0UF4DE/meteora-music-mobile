@@ -2,9 +2,18 @@
 
 package com.thomaswiebe.jellytune.player
 
+import com.thomaswiebe.jellytune.core.SessionStore
 import kotlinx.cinterop.ExperimentalForeignApi
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import platform.MediaPlayer.MPChangePlaybackPositionCommandEvent
+import platform.MediaPlayer.MPMediaItemArtwork
 import platform.MediaPlayer.MPMediaItemPropertyAlbumTitle
+import platform.MediaPlayer.MPMediaItemPropertyArtwork
 import platform.MediaPlayer.MPMediaItemPropertyArtist
 import platform.MediaPlayer.MPMediaItemPropertyPlaybackDuration
 import platform.MediaPlayer.MPMediaItemPropertyTitle
@@ -20,8 +29,16 @@ internal class IosNowPlayingCenter(private val engine: IosPlaybackEngine) {
     private val infoCenter = MPNowPlayingInfoCenter.defaultCenter()
     private val commandCenter = MPRemoteCommandCenter.sharedCommandCenter()
     private var installed = false
+    private val artworkScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private var artworkJob: Job? = null
+    private var artworkKey: String? = null
+    private var artwork: MPMediaItemArtwork? = null
 
     fun clear() {
+        artworkJob?.cancel()
+        artworkJob = null
+        artworkKey = null
+        artwork = null
         infoCenter.nowPlayingInfo = null
     }
 
@@ -75,8 +92,30 @@ internal class IosNowPlayingCenter(private val engine: IosPlaybackEngine) {
     fun update() {
         val item = PlayerController.currentItem
         if (item == null) {
-            infoCenter.nowPlayingInfo = null
+            clear()
             return
+        }
+
+        val artworkId = item.artworkItemID
+        if (artworkId != artworkKey) {
+            artworkKey = artworkId
+            artworkJob?.cancel()
+            artworkJob = null
+            artwork = null
+            val url = SessionStore.client()?.imageURL(artworkId, 600)
+            if (url != null) {
+                artworkJob = artworkScope.launch {
+                    val loaded = loadNowPlayingArtwork(url)
+                    if (loaded != null) {
+                        withContext(Dispatchers.Main) {
+                            if (artworkKey == artworkId) {
+                                artwork = loaded
+                                update()
+                            }
+                        }
+                    }
+                }
+            }
         }
 
         val duration = PlayerController.duration.value
@@ -90,6 +129,7 @@ internal class IosNowPlayingCenter(private val engine: IosPlaybackEngine) {
             MPNowPlayingInfoPropertyDefaultPlaybackRate to 1.0
         )
         if (duration > 0.0) info[MPMediaItemPropertyPlaybackDuration] = duration
+        artwork?.let { info[MPMediaItemPropertyArtwork] = it }
         infoCenter.nowPlayingInfo = info
     }
 }
