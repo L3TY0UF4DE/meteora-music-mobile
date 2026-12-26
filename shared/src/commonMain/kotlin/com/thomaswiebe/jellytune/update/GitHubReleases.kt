@@ -60,15 +60,14 @@ data class ReleaseInfo(
 class ReleaseFeedException(message: String) : Exception(message)
 
 /**
- * The public GitHub "latest release" feed for the app.
+ * The public GitHub "latest release" feed for Meteora Music Mobile.
  *
- * The Beta has no release repository of its own yet, so it keeps reading the
- * Android app's feed. Only release notes and version metadata are used on
- * iOS; the APK asset fields are kept for parity with Android but never acted
- * on here.
+ * Release notes, version metadata, and the linked release page are used on
+ * iOS; the APK asset fields are kept in the shared model but never acted on
+ * here.
  */
 object GitHubReleases {
-    const val REPO = "L3TY0UF4DE/meteora-music-android"
+    const val REPO = "L3TY0UF4DE/meteora-music-mobile"
     const val LATEST_RELEASE_URL =
         "https://api.github.com/repos/$REPO/releases/latest"
     const val RELEASES_URL = "https://github.com/$REPO/releases"
@@ -87,7 +86,7 @@ object GitHubReleases {
         val (body, status) = try {
             val response = http.get(LATEST_RELEASE_URL) {
                 header(HttpHeaders.Accept, "application/vnd.github+json")
-                header(HttpHeaders.UserAgent, "MeteoraMusicBeta/${AppInfo.VERSION_NAME}")
+                header(HttpHeaders.UserAgent, "MeteoraMusicMobile/${AppInfo.VERSION_NAME}")
             }
             response.bodyAsText() to response.status.value
         } catch (e: CancellationException) {

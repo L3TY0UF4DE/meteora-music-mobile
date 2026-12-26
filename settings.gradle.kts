@@ -1,4 +1,4 @@
-rootProject.name = "MeteoraMusicBeta"
+rootProject.name = "MeteoraMusicMobile"
 
 include(":androidApp")
 include(":shared")

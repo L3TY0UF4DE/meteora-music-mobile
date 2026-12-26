@@ -59,7 +59,7 @@ class ReleaseFeedException(message: String) : Exception(message)
 
 /** The public GitHub "latest release" feed for the Android app. */
 object GitHubReleases {
-    const val REPO = "L3TY0UF4DE/meteora-music-android"
+    const val REPO = "L3TY0UF4DE/meteora-music-mobile"
     const val LATEST_RELEASE_URL =
         "https://api.github.com/repos/$REPO/releases/latest"
     const val RELEASES_URL = "https://github.com/$REPO/releases"

@@ -2,7 +2,7 @@
 
 package com.thomaswiebe.jellytune.platform
 
-import meteoramusicbeta.shared.generated.resources.Res
+import meteoramusicmobile.shared.generated.resources.Res
 import platform.AVFAudio.AVAudioPlayer
 import platform.AVFAudio.AVAudioSession
 import platform.AVFAudio.setActive

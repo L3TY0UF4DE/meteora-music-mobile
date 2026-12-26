@@ -14,7 +14,7 @@ unified across platforms. The old **Meteora Music Android** GitHub repository is
 archived; its source has been moved into [`android/`](android/). It is the same
 project continuing under a new unified name and platform.
 
-The iOS app appears on-device as **Meteora Music Beta** and uses its own bundle
+The iOS app appears on-device as **Meteora Music Mobile** and uses its own bundle
 ID (`com.thomaswiebe.jellytune.beta`), so it can be installed alongside the
 original Meteora Music app.
 
@@ -97,7 +97,7 @@ xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp \
   OTHER_SWIFT_FLAGS=-disable-sandbox build
 
 xcrun devicectl device install app --device <UDID> \
-  "build/device/Build/Products/Debug-iphoneos/Meteora Music Beta.app"
+  "build/device/Build/Products/Debug-iphoneos/Meteora Music Mobile.app"
 
 xcrun devicectl device process launch --device <UDID> --terminate-existing \
   com.thomaswiebe.jellytune.beta
@@ -128,7 +128,7 @@ controls, Search, Settings, the What’s New/update flow, snowfall, and the Sant
 minigame. Core flows have been exercised in the iOS Simulator.
 
 The [`android/`](android/) folder contains the same Meteora Music Android
-source that produced the existing `Meteora.Music.1.6.3.apk` Android release.
+source that produces the `Meteora.Music.1.0.apk` Android release.
 
 The update check currently uses the Android GitHub release feed. Bug reports
 are very welcome.

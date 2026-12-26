@@ -1,10 +1,9 @@
-# Meteora Music Beta — porting plan
+# Meteora Music Mobile — porting plan
 
 Separate KMP iOS port of the Android app (`meteora-music-android`).
 
 - Bundle ID: `com.thomaswiebe.jellytune.beta`
-- Display name: **Meteora Music Beta**
-- Codename: `beta`
+- Display name: **Meteora Music Mobile**
 - Do not replace the original Meteora Music app or modify the existing repos.
 
 ## Status

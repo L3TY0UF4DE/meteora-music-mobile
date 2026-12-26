@@ -39,8 +39,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import org.jetbrains.compose.resources.painterResource
-import meteoramusicbeta.shared.generated.resources.Res
-import meteoramusicbeta.shared.generated.resources.meteora_logo
+import meteoramusicmobile.shared.generated.resources.Res
+import meteoramusicmobile.shared.generated.resources.meteora_logo
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
