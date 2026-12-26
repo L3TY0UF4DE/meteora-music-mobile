@@ -13,3 +13,7 @@ iosApp/iosApp.xcworkspace/*
 iosApp/iosApp.xcodeproj/*
 !iosApp/iosApp.xcodeproj/project.pbxproj
 shared/shared.podspec
+
+# Local simulator/build artifacts
+build-ios*.log
+build-ios-*.png

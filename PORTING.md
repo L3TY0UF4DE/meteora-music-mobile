@@ -19,20 +19,20 @@ Separate KMP iOS port of the Android app (`meteora-music-android`).
 - [x] Playback snapshot model/validation/store
 - [x] Lyrics parser/cache and Fmt time formatter
 - [x] Player controller/state (shared PlaybackEngine abstraction)
-- [ ] iOS AVPlayer-based PlaybackEngine implementation
+- [x] iOS AVPlayer-based PlaybackEngine implementation
 - [x] Shared PlaybackReporter (KMP clock/Random)
 - [x] Shared Android theme + AppBackground (Compose Multiplatform)
 - [x] Shared Navigation, Snowfall, SantaGameLogic, Components, QueueMenu/QueueFeedback
 - [x] Shared library screens: Home, Albums, Artists, Songs, Search, Album/Artist detail
 - [x] Shared QueueSheet, SantaGameDialog, HolidayGreeting
 - [x] Shared NowPlayingScreen UI (iOS playback engine and native audio-output picker pending)
-- [ ] Settings and remaining dialogs
+- [x] Shared SettingsScreen and update dialogs
 - [x] Shared LoginScreen + DebugLogin model
-- [ ] Main app root/navigation host wiring and replace template App screen
+- [x] Main app root/navigation host wiring and replace template App screen
 - [ ] Santa minigame, snowfall, What’s New, update flow
 - [x] Shared AppSettings preferences with iOS NSUserDefaults actual
 - [ ] Session/credential persistence (Keychain)
-- [ ] iOS audio playback, settings, images, storage
+- [x] iOS AVPlayer playback engine, settings, remote images, NSUserDefaults storage
 
 ## Toolchain
 

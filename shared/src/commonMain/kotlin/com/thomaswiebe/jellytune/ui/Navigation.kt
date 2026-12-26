@@ -28,3 +28,16 @@ object AppNav {
     var openAlbum: ((MediaItem) -> Unit)? = null
     var openNowPlaying: (() -> Unit)? = null
 }
+
+/** Simple shared navigation stack replacing AndroidX Navigation on iOS. */
+@androidx.compose.runtime.Stable
+class AppNavigator(initial: String = Routes.MAIN) {
+    private val stack = androidx.compose.runtime.mutableStateListOf(initial)
+    val currentRoute: String get() = stack.last()
+    fun navigate(route: String) { stack.add(route) }
+    fun popBackStack() { if (stack.size > 1) stack.removeAt(stack.lastIndex) }
+}
+
+@androidx.compose.runtime.Composable
+fun rememberAppNavigator(): AppNavigator =
+    androidx.compose.runtime.remember { AppNavigator(Routes.MAIN) }

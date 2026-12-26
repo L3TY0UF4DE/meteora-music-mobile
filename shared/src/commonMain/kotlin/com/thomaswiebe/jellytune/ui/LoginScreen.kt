@@ -243,7 +243,7 @@ fun LoginScreen(
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Text(
-                    "\uD83D\uDD12 Token stored securely in the Android Keystore",
+                    "\uD83D\uDD12 Token stored securely on this device",
                     color = ThemeColors.textTertiary,
                     fontSize = 11.5.sp,
                     fontWeight = FontWeight.Medium

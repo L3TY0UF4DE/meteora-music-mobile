@@ -21,6 +21,8 @@ private object RemoteImageCache {
     private val client = HttpClient()
     private val cache = mutableMapOf<String, ImageBitmap>()
 
+    fun clear() { cache.clear() }
+
     suspend fun load(url: String): ImageBitmap? {
         cache[url]?.let { return it }
         return try {
@@ -36,6 +38,8 @@ private object RemoteImageCache {
         }
     }
 }
+
+fun clearArtworkCache() = RemoteImageCache.clear()
 
 /** Shared replacement for Coil's AsyncImage; enough for remote Jellyfin artwork. */
 @Composable
