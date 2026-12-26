@@ -49,9 +49,9 @@ data class ReleaseInfo(
     val name: String,
     val notes: String,
     val releaseURL: String?,
-    val apkName: String?,
-    val apkURL: String?,
-    val apkDigest: String?
+    val ipaName: String?,
+    val ipaURL: String?,
+    val ipaDigest: String?
 ) {
     val versionName: String
         get() = version.displayString
@@ -62,9 +62,8 @@ class ReleaseFeedException(message: String) : Exception(message)
 /**
  * The public GitHub "latest release" feed for Meteora Music Mobile.
  *
- * Release notes, version metadata, and the linked release page are used on
- * iOS; the APK asset fields are kept in the shared model but never acted on
- * here.
+ * Release notes, version metadata, and the iOS `.ipa` asset are used here.
+ * The Android APK in the same release is ignored.
  */
 object GitHubReleases {
     const val REPO = "L3TY0UF4DE/meteora-music-mobile"
@@ -115,10 +114,10 @@ object GitHubReleases {
         val version = SemanticVersion.parse(release.tagName)
             ?: throw ReleaseFeedException("The latest release tag isn't a version number.")
 
-        val apk = release.assets.firstOrNull {
-            it.name.lowercase().endsWith(".apk") && it.browserDownloadURL.isNotBlank()
+        val ipa = release.assets.firstOrNull {
+            it.name.lowercase().endsWith(".ipa") && it.browserDownloadURL.isNotBlank()
         }
-        val digest = apk?.digest
+        val digest = ipa?.digest
             ?.lowercase()
             ?.removePrefix("sha256:")
             ?.takeIf { it.length == 64 && it.all { c -> c in "0123456789abcdef" } }
@@ -129,9 +128,9 @@ object GitHubReleases {
             name = release.name ?: "Meteora Music ${version.displayString}",
             notes = release.body.orEmpty(),
             releaseURL = release.htmlURL,
-            apkName = apk?.name,
-            apkURL = apk?.browserDownloadURL,
-            apkDigest = digest
+            ipaName = ipa?.name,
+            ipaURL = ipa?.browserDownloadURL,
+            ipaDigest = digest
         )
     }
 }

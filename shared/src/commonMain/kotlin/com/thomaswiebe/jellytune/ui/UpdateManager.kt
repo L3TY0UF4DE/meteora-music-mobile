@@ -72,7 +72,7 @@ object UpdateManager {
                 val release = GitHubReleases.fetchLatest()
                 val current = currentVersion ?: return@launch
 
-                if (updateDue && release.version > current) {
+                if (updateDue && release.version > current && release.ipaURL != null) {
                     if (AppSettings.skippedUpdateTag() != release.tag) {
                         availableUpdate = release
                     }
@@ -117,7 +117,17 @@ object UpdateManager {
                 return
             }
             if (release.version > current) {
-                availableUpdate = release
+                if (release.ipaURL != null) {
+                    availableUpdate = release
+                } else if (manual) {
+                    message = UpdateMessage(
+                        "No iOS Update Yet",
+                        "Meteora Music ${release.versionName} is out, but that release " +
+                            "doesn't include an iOS IPA build.",
+                        "View Release",
+                        release.releaseURL
+                    )
+                }
             } else if (manual) {
                 message = UpdateMessage(
                     "You're Up to Date",

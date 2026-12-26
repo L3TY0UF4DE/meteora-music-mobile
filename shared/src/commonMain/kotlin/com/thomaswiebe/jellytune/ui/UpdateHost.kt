@@ -7,8 +7,9 @@ import androidx.compose.ui.platform.LocalUriHandler
  * Shared update dialog host, meant to live near the app root so both the
  * launch checks and Settings can surface UpdateManager state.
  *
- * iOS has no APK download/install flow. "View on GitHub" hands the release
- * page to the system browser through Compose's UriHandler instead.
+ * iOS checks the release for its IPA asset but does not install updates
+ * automatically. The dialog opens the IPA or release page in the system
+ * browser through Compose's UriHandler instead.
  */
 @Composable
 fun UpdateHost() {
@@ -31,9 +32,28 @@ fun UpdateHost() {
         available != null -> UpdateAvailableDialog(
             release = available,
             currentVersion = UpdateManager.currentVersionName,
+            onOpenIpa = {
+                val url = available.ipaURL
+                UpdateManager.dismissUpdatePrompt()
+                if (url == null) {
+                    UpdateManager.showMessage(
+                        "No iOS IPA Available",
+                        "This release doesn't list an iOS IPA yet. Open the GitHub release " +
+                            "for details.",
+                        "View Release",
+                        available.releaseURL
+                    )
+                } else if (runCatching { uriHandler.openUri(url) }.isFailure) {
+                    UpdateManager.showMessage(
+                        "Couldn't Open the IPA",
+                        "Open $url in your browser to download the iOS IPA from GitHub.",
+                        "View Release",
+                        available.releaseURL
+                    )
+                }
+            },
             onViewRelease = {
                 val url = available.releaseURL
-                UpdateManager.dismissUpdatePrompt()
                 if (url == null) {
                     UpdateManager.showMessage(
                         "Couldn't Open the Release",

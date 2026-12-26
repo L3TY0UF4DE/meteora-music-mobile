@@ -130,5 +130,7 @@ minigame. Core flows have been exercised in the iOS Simulator.
 The [`android/`](android/) folder contains the same Meteora Music Android
 source that produces the `Meteora.Music.1.0.apk` Android release.
 
-The update check currently uses the Android GitHub release feed. Bug reports
-are very welcome.
+The update check reads the latest GitHub release from this repository. Android
+looks for the `.apk` asset and can install it through Android's updater; iOS
+looks for the `.ipa` asset and shows instructions for re-signing and installing
+it manually.

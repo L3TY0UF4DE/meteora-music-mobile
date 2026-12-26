@@ -18,10 +18,9 @@ import com.thomaswiebe.jellytune.update.ReleaseInfo
 import com.thomaswiebe.jellytune.ui.theme.ThemeColors
 
 /**
- * Shared update dialogs. Unlike Android there is no APK download, unknown
- * sources permission prompt or package-installer hand-off on iOS, so these
- * dialogs are informational and links open in the system browser through
- * Compose's UriHandler.
+ * Shared update dialogs. iOS can check for a release and open its IPA asset,
+ * but installing it is a manual re-signing and sideloading step. Links open
+ * in the system browser through Compose's UriHandler.
  */
 @Composable
 fun UpdateMessageDialog(message: UpdateMessage, onDismiss: () -> Unit) {
@@ -59,6 +58,7 @@ fun UpdateMessageDialog(message: UpdateMessage, onDismiss: () -> Unit) {
 fun UpdateAvailableDialog(
     release: ReleaseInfo,
     currentVersion: String,
+    onOpenIpa: () -> Unit,
     onViewRelease: () -> Unit,
     onLater: () -> Unit
 ) {
@@ -76,12 +76,35 @@ fun UpdateAvailableDialog(
                     lineHeight = 20.sp
                 )
                 Text(
-                    "This Beta build doesn't download or install updates itself.",
+                    "iOS doesn't install updates automatically. To update:",
                     fontSize = 14.sp,
                     lineHeight = 20.sp
                 )
                 Text(
-                    "Open the GitHub release to read the full notes and see the download options.",
+                    "1. On a computer, open the release and download the IPA.\n" +
+                        "2. Re-sign it with your own Apple ID using your usual sideloading tool.\n" +
+                        "3. Install the new build over this app.",
+                    fontSize = 13.sp,
+                    lineHeight = 19.sp
+                )
+                release.ipaName?.let { name ->
+                    Text(
+                        "IPA: $name",
+                        color = ThemeColors.textTertiary,
+                        fontSize = 11.sp,
+                        lineHeight = 15.sp
+                    )
+                }
+                TextButton(onClick = onViewRelease) {
+                    Text(
+                        "View release notes",
+                        color = ThemeColors.accentBright,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 13.sp
+                    )
+                }
+                Text(
+                    "The IPA is unsigned — you need to re-sign it before installing.",
                     color = ThemeColors.textTertiary,
                     fontSize = 12.sp,
                     lineHeight = 17.sp
@@ -90,11 +113,11 @@ fun UpdateAvailableDialog(
         },
         confirmButton = {
             Button(
-                onClick = onViewRelease,
+                onClick = onOpenIpa,
                 shape = CircleShape,
                 colors = ButtonDefaults.buttonColors(containerColor = ThemeColors.accent)
             ) {
-                Text("View on GitHub", fontWeight = FontWeight.SemiBold)
+                Text("Download IPA", fontWeight = FontWeight.SemiBold)
             }
         },
         dismissButton = {
