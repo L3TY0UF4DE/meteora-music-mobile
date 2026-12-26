@@ -39,7 +39,7 @@ Separate KMP iOS port of the Android app (`meteora-music-android`).
 - [x] Keychain-backed credential persistence (multiplatform-settings)
 - [x] Runtime login, Home/library load, Restore queue, Now Playing navigation
 - [ ] Finish end-to-end playback test (AVPlayer started before Simulator audio device stalled)
-- [ ] iOS audio interruption/route-change handling
+- [x] iOS audio interruption/route-change handling
 - [ ] Runtime verification of playback, searches, queue, settings and minigame
 
 ## Toolchain

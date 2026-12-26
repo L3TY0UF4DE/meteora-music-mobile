@@ -11,6 +11,14 @@ import platform.AVFAudio.AVAudioSession
 import platform.AVFAudio.AVAudioSessionCategoryOptionAllowAirPlay
 import platform.AVFAudio.AVAudioSessionCategoryOptionAllowBluetoothA2DP
 import platform.AVFAudio.AVAudioSessionCategoryPlayback
+import platform.AVFAudio.AVAudioSessionInterruptionNotification
+import platform.AVFAudio.AVAudioSessionInterruptionOptionKey
+import platform.AVFAudio.AVAudioSessionInterruptionOptionShouldResume
+import platform.AVFAudio.AVAudioSessionInterruptionTypeBegan
+import platform.AVFAudio.AVAudioSessionInterruptionTypeKey
+import platform.AVFAudio.AVAudioSessionRouteChangeNotification
+import platform.AVFAudio.AVAudioSessionRouteChangeReasonKey
+import platform.AVFAudio.AVAudioSessionRouteChangeReasonOldDeviceUnavailable
 import platform.AVFAudio.AVAudioSessionModeDefault
 import platform.AVFAudio.AVAudioSessionSetActiveOptionNotifyOthersOnDeactivation
 import platform.AVFAudio.setActive
@@ -90,6 +98,8 @@ class IosPlaybackEngine internal constructor() : PlaybackEngine {
 
     private var volumeValue = 1f
     private var audioSessionConfigured = false
+    private var pausedForSystemInterruption = false
+    private val sessionNotificationObservers = mutableListOf<Any>()
     private val nowPlayingCenter by lazy { IosNowPlayingCenter(this) }
 
     // MARK: - Binding
@@ -121,6 +131,10 @@ class IosPlaybackEngine internal constructor() : PlaybackEngine {
             stopLocked()
             PlayerController.detach(this)
             initialized = false
+            for (observer in sessionNotificationObservers) {
+                notificationCenter.removeObserver(observer)
+            }
+            sessionNotificationObservers.clear()
         }
     }
 
@@ -640,6 +654,56 @@ class IosPlaybackEngine internal constructor() : PlaybackEngine {
             options,
             null
         )
+
+        sessionNotificationObservers += notificationCenter.addObserverForName(
+            AVAudioSessionInterruptionNotification,
+            session,
+            NSOperationQueue.mainQueue
+        ) { notification ->
+            val info = notification?.userInfo ?: return@addObserverForName
+            val type = (info[AVAudioSessionInterruptionTypeKey] as? Number)?.toLong()
+            when (type) {
+                AVAudioSessionInterruptionTypeBegan.toLong() -> {
+                    if (playWhenReady) {
+                        pausedForSystemInterruption = true
+                        pauseForSystemInterruptionLocked()
+                    }
+                }
+                else -> {
+                    val option = (info[AVAudioSessionInterruptionOptionKey] as? Number)?.toLong() ?: 0L
+                    if (pausedForSystemInterruption &&
+                        (option and AVAudioSessionInterruptionOptionShouldResume.toLong()) != 0L) {
+                        pausedForSystemInterruption = false
+                        togglePlayPauseLocked()
+                    }
+                }
+            }
+        }
+
+        sessionNotificationObservers += notificationCenter.addObserverForName(
+            AVAudioSessionRouteChangeNotification,
+            session,
+            NSOperationQueue.mainQueue
+        ) { notification ->
+            val info = notification?.userInfo ?: return@addObserverForName
+            val reason = (info[AVAudioSessionRouteChangeReasonKey] as? Number)?.toLong()
+            if (reason == AVAudioSessionRouteChangeReasonOldDeviceUnavailable.toLong() && playWhenReady) {
+                pausedForSystemInterruption = false
+                pauseForSystemInterruptionLocked()
+            }
+        }
+    }
+
+    private fun pauseForSystemInterruptionLocked() {
+        playWhenReady = false
+        player.pause()
+        PlayerController.setPlayback(false, false)
+        val item = PlayerController.currentItem ?: return
+        val position = livePosition(item)
+        PlaybackSnapshotStore.savePosition(item.id, position)
+        reporter.configure(SessionStore.client())
+        reporter.progress(position, isPaused = true, force = true)
+        nowPlayingCenter.update()
     }
 
     private fun activateAudioSession() {
