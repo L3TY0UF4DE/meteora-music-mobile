@@ -23,6 +23,8 @@ import platform.AVFAudio.AVAudioSessionModeDefault
 import platform.AVFAudio.AVAudioSessionSetActiveOptionNotifyOthersOnDeactivation
 import platform.AVFAudio.setActive
 import platform.AVFoundation.AVPlayer
+import platform.AVFoundation.addPeriodicTimeObserverForInterval
+import platform.AVFoundation.removeTimeObserver
 import platform.AVFoundation.AVPlayerItem
 import platform.AVFoundation.AVPlayerItemDidPlayToEndTimeNotification
 import platform.AVFoundation.AVPlayerItemFailedToPlayToEndTimeNotification
@@ -46,9 +48,6 @@ import platform.CoreMedia.CMTimeMake
 import platform.CoreMedia.CMTimeMakeWithSeconds
 import platform.Foundation.NSNotificationCenter
 import platform.Foundation.NSOperationQueue
-import platform.Foundation.NSRunLoop
-import platform.Foundation.NSRunLoopCommonModes
-import platform.Foundation.NSTimer
 import platform.Foundation.NSThread
 import platform.Foundation.NSURL
 import platform.darwin.dispatch_async
@@ -76,7 +75,7 @@ class IosPlaybackEngine internal constructor() : PlaybackEngine {
     private val reporter = PlaybackReporter()
 
     private var initialized = false
-    private var ticker: NSTimer? = null
+    private var timeObserver: Any? = null
     private var tickCount = 0
 
     /** Incremented for every loaded item; late callbacks from older items are ignored. */
@@ -380,22 +379,24 @@ class IosPlaybackEngine internal constructor() : PlaybackEngine {
 
     private fun startTicker() {
         stopTicker()
-        // Common modes keep position updates flowing while a scroll view is tracking.
-        val timer = NSTimer.timerWithTimeInterval(TICK_INTERVAL_SECONDS, true) { _ -> tickLocked() }
-        NSRunLoop.mainRunLoop.addTimer(timer, NSRunLoopCommonModes)
-        ticker = timer
+        // AVPlayer's periodic observer runs on the main queue with the media clock
+        // (NSTimer didn't fire reliably under the Compose iOS host).
+        timeObserver = player.addPeriodicTimeObserverForInterval(
+            CMTimeMakeWithSeconds(TICK_INTERVAL_SECONDS, 600),
+            dispatch_get_main_queue()
+        ) { _ -> tickLocked() }
     }
 
     private fun stopTicker() {
-        ticker?.invalidate()
-        ticker = null
+        timeObserver?.let { player.removeTimeObserver(it) }
+        timeObserver = null
     }
 
     private fun tickLocked() {
         val item = PlayerController.currentItem ?: return
         val token = loadToken
         val avItem = player.currentItem ?: return
-        if (avItem !== observedItem) return
+        if (avItem != observedItem) return
 
         if (avItem.status == AVPlayerItemStatusFailed) {
             handleFailureLocked(token)
@@ -476,7 +477,7 @@ class IosPlaybackEngine internal constructor() : PlaybackEngine {
         if (token != loadToken) return
         val item = PlayerController.currentItem ?: return
         val avItem = player.currentItem ?: return
-        if (observedItem !== avItem) return
+        if (observedItem != avItem) return
         if (!requested.isFinite()) return
 
         val duration = effectiveDuration(item, avItem)
@@ -522,7 +523,7 @@ class IosPlaybackEngine internal constructor() : PlaybackEngine {
             queue
         ) { _ ->
             runOnMain {
-                if (token == loadToken && observedItem === avItem && player.currentItem === avItem) {
+                if (token == loadToken && observedItem == avItem && player.currentItem == avItem) {
                     handleItemEndedLocked(token)
                 }
             }
@@ -533,7 +534,7 @@ class IosPlaybackEngine internal constructor() : PlaybackEngine {
             queue
         ) { _ ->
             runOnMain {
-                if (token == loadToken && observedItem === avItem && player.currentItem === avItem) {
+                if (token == loadToken && observedItem == avItem && player.currentItem == avItem) {
                     handleFailureLocked(token)
                 }
             }

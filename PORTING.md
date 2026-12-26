@@ -25,22 +25,22 @@ Separate KMP iOS port of the Android app (`meteora-music-android`).
 - [x] Shared Navigation, Snowfall, SantaGameLogic, Components, QueueMenu/QueueFeedback
 - [x] Shared library screens: Home, Albums, Artists, Songs, Search, Album/Artist detail
 - [x] Shared QueueSheet, SantaGameDialog, HolidayGreeting
-- [x] Shared NowPlayingScreen UI (iOS playback engine and native audio-output picker pending)
+- [x] Shared NowPlayingScreen UI (iOS playback engine + native audio-output picker)
 - [x] Shared SettingsScreen and update dialogs
 - [x] Shared LoginScreen + DebugLogin model
 - [x] Main app root/navigation host wiring and replace template App screen
 - [x] Shared Santa minigame, snowfall, What’s New, update flow
 - [x] Shared AppSettings preferences with iOS NSUserDefaults actual
-- [ ] Session/credential persistence (Keychain)
+- [x] Session/credential persistence (Keychain)
 - [x] iOS AVPlayer playback engine, settings, remote images, NSUserDefaults storage
 - [x] LaunchSplash + root launch flow (splash, holiday greeting, UpdateHost)
 - [x] iOS native audio-output picker (AVRoutePickerView)
 - [x] iOS lock-screen / Control Center playback controls
 - [x] Keychain-backed credential persistence (multiplatform-settings)
 - [x] Runtime login, Home/library load, Restore queue, Now Playing navigation
-- [ ] Finish end-to-end playback test (AVPlayer started before Simulator audio device stalled)
+- [x] End-to-end playback: restore queue, advancing timer, Pause icon, automatic next-track
 - [x] iOS audio interruption/route-change handling
-- [ ] Runtime verification of playback, searches, queue, settings and minigame
+- [ ] Runtime verification of search, queue editing, settings and minigame
 
 ## Toolchain
 
