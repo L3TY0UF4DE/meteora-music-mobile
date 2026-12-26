@@ -29,10 +29,16 @@ Separate KMP iOS port of the Android app (`meteora-music-android`).
 - [x] Shared SettingsScreen and update dialogs
 - [x] Shared LoginScreen + DebugLogin model
 - [x] Main app root/navigation host wiring and replace template App screen
-- [ ] Santa minigame, snowfall, What’s New, update flow
+- [x] Shared Santa minigame, snowfall, What’s New, update flow
 - [x] Shared AppSettings preferences with iOS NSUserDefaults actual
 - [ ] Session/credential persistence (Keychain)
 - [x] iOS AVPlayer playback engine, settings, remote images, NSUserDefaults storage
+- [x] LaunchSplash + root launch flow (splash, holiday greeting, UpdateHost)
+- [ ] iOS native audio-output picker (AVRoutePickerView)
+- [ ] iOS lock-screen / Control Center playback controls
+- [ ] Keychain-backed credential persistence
+- [ ] iOS audio interruption/route-change handling
+- [ ] Runtime verification of playback, searches, queue, settings and minigame
 
 ## Toolchain
 
