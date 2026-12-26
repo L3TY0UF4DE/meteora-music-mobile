@@ -1,0 +1,45 @@
+
+> Configure project :shared
+w: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/build.gradle.kts:38:13: Variable 'androidMain' is never used
+w: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/build.gradle.kts:49:13: Variable 'iosMain' is never used
+w: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/build.gradle.kts:56:13: Variable 'desktopMain' is never used
+w: The Default Kotlin Hierarchy Template was not applied to 'project ':shared'':
+Explicit .dependsOn() edges were configured for the following source sets:
+[iosArm64Main, iosMain, iosSimulatorArm64Main, iosX64Main]
+
+Consider removing dependsOn-calls or disabling the default template by adding
+    'kotlin.mpp.applyDefaultHierarchyTemplate=false'
+to your gradle.properties
+
+Learn more about hierarchy templates: https://kotl.in/hierarchy-template
+
+
+> Task :shared:checkKotlinGradlePluginConfigurationErrors
+
+> Task :shared:compileKotlinIosSimulatorArm64 FAILED
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/components/Components.kt:476:9 Unresolved reference: QueueMenuButton
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/components/Components.kt:552:9 Unresolved reference: QueueMenuButton
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/components/Components.kt:688:5 None of the following functions can be called with the arguments supplied: 
+public fun LinearProgressIndicator(modifier: Modifier = ..., color: Color = ..., trackColor: Color = ..., strokeCap: StrokeCap = ...): Unit defined in androidx.compose.material3
+public fun LinearProgressIndicator(progress: Float, modifier: Modifier = ..., color: Color = ..., trackColor: Color = ..., strokeCap: StrokeCap = ...): Unit defined in androidx.compose.material3
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':shared:compileKotlinIosSimulatorArm64'.
+> Compilation finished with errors
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 4s
+2 actionable tasks: 2 executed

@@ -28,8 +28,10 @@ kotlin {
                 implementation(compose.foundation)
                 implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.2")
                 implementation("io.ktor:ktor-client-core:2.3.12")
+                implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.5.0")
                 implementation(compose.material)
                 implementation(compose.material3)
+                implementation(compose.materialIconsExtended)
                 @OptIn(org.jetbrains.compose.ExperimentalComposeLibrary::class)
                 implementation(compose.components.resources)
             }

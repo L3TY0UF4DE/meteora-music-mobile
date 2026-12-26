@@ -1,0 +1,78 @@
+
+> Configure project :shared
+w: The Default Kotlin Hierarchy Template was not applied to 'project ':shared'':
+Explicit .dependsOn() edges were configured for the following source sets:
+[iosArm64Main, iosMain, iosSimulatorArm64Main, iosX64Main]
+
+Consider removing dependsOn-calls or disabling the default template by adding
+    'kotlin.mpp.applyDefaultHierarchyTemplate=false'
+to your gradle.properties
+
+Learn more about hierarchy templates: https://kotl.in/hierarchy-template
+
+
+> Task :shared:checkKotlinGradlePluginConfigurationErrors
+
+> Task :shared:compileKotlinIosSimulatorArm64 FAILED
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/AlbumDetailScreen.kt:38:37 Unresolved reference: LocalContext
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/AlbumDetailScreen.kt:68:42 Unresolved reference: instance
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/AlbumDetailScreen.kt:69:19 Unresolved reference: LocalContext
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/AlbumDetailScreen.kt:79:35 Unresolved reference: instance
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/AlbumDetailScreen.kt:84:9 Not enough information to infer type variable R
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/AlbumDetailScreen.kt:84:59 Not enough information to infer type variable T
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/AlbumDetailScreen.kt:86:26 Unresolved reference: it
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/AlbumDetailScreen.kt:89:26 Cannot infer a type for this parameter. Please specify it explicitly.
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/AlbumDetailScreen.kt:212:74 Too many arguments for public final fun shouldAutoOpenPlayer(): Boolean defined in com.thomaswiebe.jellytune.core.AppSettings
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/AlbumDetailScreen.kt:224:74 Too many arguments for public final fun shouldAutoOpenPlayer(): Boolean defined in com.thomaswiebe.jellytune.core.AppSettings
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/AlbumDetailScreen.kt:252:87 Too many arguments for public final fun shouldShowAudioDetails(): Boolean defined in com.thomaswiebe.jellytune.core.AppSettings
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/AlbumsScreen.kt:48:42 Unresolved reference: instance
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/ArtistDetailScreen.kt:34:37 Unresolved reference: LocalContext
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/ArtistDetailScreen.kt:63:42 Unresolved reference: instance
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/ArtistDetailScreen.kt:64:19 Unresolved reference: LocalContext
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/ArtistDetailScreen.kt:158:70 Too many arguments for public final fun shouldAutoOpenPlayer(): Boolean defined in com.thomaswiebe.jellytune.core.AppSettings
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/ArtistsScreen.kt:46:42 Unresolved reference: instance
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/HomeScreen.kt:73:8 Unresolved reference: java
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/HomeScreen.kt:83:37 Unresolved reference: instance
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/HomeScreen.kt:106:27 Unresolved reference: Calendar
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/HomeScreen.kt:106:54 Unresolved reference: Calendar
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/HomeScreen.kt:199:22 Unresolved reference: snowflakeGestures
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/HomeScreen.kt:204:46 Unresolved reference: SnowState
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/HomeScreen.kt:205:32 Unresolved reference: SnowState
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/HomeScreen.kt:252:25 @Composable invocations can only happen from the context of a @Composable function
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/HomeScreen.kt:267:33 Unresolved reference: it
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/SearchScreen.kt:66:37 Unresolved reference: instance
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/SongsScreen.kt:47:42 Unresolved reference: instance
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/SongsScreen.kt:93:22 Unresolved reference: toSortedMap
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/SongsScreen.kt:98:30 Overload resolution ambiguity: 
+public inline fun <T> Iterable<TypeVariable(T)>.forEach(action: (TypeVariable(T)) -> Unit): Unit defined in kotlin.collections
+public inline fun <K, V> Map<out TypeVariable(K), TypeVariable(V)>.forEach(action: (Map.Entry<TypeVariable(K), TypeVariable(V)>) -> Unit): Unit defined in kotlin.collections
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/SongsScreen.kt:98:40 Cannot infer a type for this parameter. Please specify it explicitly.
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/SongsScreen.kt:106:33 Overload resolution ambiguity: 
+public fun Text(text: AnnotatedString, modifier: Modifier = ..., color: Color = ..., fontSize: TextUnit = ..., fontStyle: FontStyle? = ..., fontWeight: FontWeight? = ..., fontFamily: FontFamily? = ..., letterSpacing: TextUnit = ..., textDecoration: TextDecoration? = ..., textAlign: TextAlign? = ..., lineHeight: TextUnit = ..., overflow: TextOverflow = ..., softWrap: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., inlineContent: Map<String, InlineTextContent> = ..., onTextLayout: (TextLayoutResult) -> Unit = ..., style: TextStyle = ...): Unit defined in androidx.compose.material3
+public fun Text(text: String, modifier: Modifier = ..., color: Color = ..., fontSize: TextUnit = ..., fontStyle: FontStyle? = ..., fontWeight: FontWeight? = ..., fontFamily: FontFamily? = ..., letterSpacing: TextUnit = ..., textDecoration: TextDecoration? = ..., textAlign: TextAlign? = ..., lineHeight: TextUnit = ..., overflow: TextOverflow = ..., softWrap: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., onTextLayout: (TextLayoutResult) -> Unit = ..., style: TextStyle = ...): Unit defined in androidx.compose.material3
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/SongsScreen.kt:122:56 Unresolved reference: id
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/SongsScreen.kt:123:80 Unresolved reference: id
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/SongsScreen.kt:125:40 Type mismatch: inferred type is Int but MediaItem was expected
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/SongsScreen.kt:126:68 Unresolved reference: artworkItemID
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/SongsScreen.kt:127:80 Unresolved reference: id
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':shared:compileKotlinIosSimulatorArm64'.
+> Compilation finished with errors
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 1s
+2 actionable tasks: 2 executed
