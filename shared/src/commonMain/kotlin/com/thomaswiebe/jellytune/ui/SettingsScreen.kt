@@ -72,9 +72,6 @@ fun SettingsScreen(onBack: () -> Unit) {
     var skipSplash by remember {
         mutableStateOf(AppSettings.shouldSkipSplash())
     }
-    var automaticWhatsNew by remember {
-        mutableStateOf(AppSettings.shouldShowAutomaticWhatsNew())
-    }
     var circlePlayButton by remember {
         mutableStateOf(AppSettings.useCirclePlayPauseButton())
     }
@@ -338,8 +335,7 @@ fun SettingsScreen(onBack: () -> Unit) {
                     Switch(
                         checked = isChecked,
                         onCheckedChange = {
-                            AppSettings.setShowAutomaticWhatsNew(it)
-                            automaticWhatsNew = it
+                            UpdateManager.setAutomaticWhatsNew(it)
                             onCheckedChange(it)
                         },
                         colors = SwitchDefaults.colors(
@@ -348,7 +344,7 @@ fun SettingsScreen(onBack: () -> Unit) {
                         )
                     )
                 },
-                isChecked = automaticWhatsNew
+                isChecked = UpdateManager.automaticWhatsNewEnabled
             )
             Divider()
             SettingsActionRow(
@@ -426,6 +422,7 @@ fun SettingsScreen(onBack: () -> Unit) {
                     showSignOutDialog = false
                     PlayerController.stop()
                     LyricsCache.clear()
+                    clearArtworkCache()
                     LibraryStore.reset()
                     sessionStore.signOut()
                     onBack()

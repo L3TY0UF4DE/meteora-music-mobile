@@ -6,8 +6,11 @@ import com.thomaswiebe.jellytune.data.JellyfinPlaybackStartInfo
 import com.thomaswiebe.jellytune.data.JellyfinPlaybackStopInfo
 import com.thomaswiebe.jellytune.data.MediaItem
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import com.thomaswiebe.jellytune.platform.PlatformSettings
 import kotlin.random.Random
@@ -32,7 +35,20 @@ class PlaybackReporter {
     private var client: JellyfinClient? = null
     private var active: ActivePlayback? = null
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-    private var pendingCount = 0
+    private val reportQueue = Channel<suspend () -> Unit>(Channel.UNLIMITED)
+    private val pendingCount = MutableStateFlow(0)
+
+    init {
+        scope.launch {
+            for (operation in reportQueue) {
+                try {
+                    operation()
+                } finally {
+                    pendingCount.update { it - 1 }
+                }
+            }
+        }
+    }
 
     fun configure(client: JellyfinClient?) {
         this.client = client
@@ -93,7 +109,7 @@ class PlaybackReporter {
         val jumped = kotlin.math.abs(delta - expected) > 3
 
         if (!force && !pausedChanged && !jumped && elapsed < HEARTBEAT) return
-        if (pendingCount >= 3) return
+        if (pendingCount.value >= 3) return
 
         current.lastReportedPosition = position
         current.lastSent = now
@@ -131,10 +147,9 @@ class PlaybackReporter {
     }
 
     private fun enqueue(operation: suspend () -> Unit) {
-        pendingCount++
-        scope.launch {
-            operation()
-            pendingCount--
+        pendingCount.update { it + 1 }
+        if (reportQueue.trySend(operation).isFailure) {
+            pendingCount.update { it - 1 }
         }
     }
 

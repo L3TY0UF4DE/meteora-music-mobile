@@ -372,7 +372,10 @@ private fun Scrubber(
     Column(Modifier.fillMaxWidth()) {
         Slider(
             value = (if (isScrubbing) scrubTime else min(position, sliderMax)).toFloat(),
-            onValueChange = { scrubTime = it.toDouble() },
+            onValueChange = {
+                isScrubbing = true
+                scrubTime = it.toDouble()
+            },
             onValueChangeFinished = {
                 onSeek(scrubTime)
                 isScrubbing = false

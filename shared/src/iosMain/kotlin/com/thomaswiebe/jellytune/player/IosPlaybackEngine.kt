@@ -52,6 +52,9 @@ import platform.Foundation.NSThread
 import platform.Foundation.NSURL
 import platform.darwin.dispatch_async
 import platform.darwin.dispatch_get_main_queue
+import platform.darwin.dispatch_after
+import platform.darwin.dispatch_time
+import platform.darwin.DISPATCH_TIME_NOW
 import kotlin.math.abs
 
 /**
@@ -134,6 +137,7 @@ class IosPlaybackEngine internal constructor() : PlaybackEngine {
                 notificationCenter.removeObserver(observer)
             }
             sessionNotificationObservers.clear()
+            audioSessionConfigured = false
         }
     }
 
@@ -143,8 +147,9 @@ class IosPlaybackEngine internal constructor() : PlaybackEngine {
         if (items.isEmpty()) return
         runOnMain {
             val startIndex = startingAt.coerceIn(0, items.lastIndex)
+            val previous = previousPositionForReport()
             PlayerController.setQueue(items, startIndex)
-            startTrack(autoplay = true, requestedStartAt = 0.0)
+            startTrack(autoplay = true, requestedStartAt = 0.0, previousPositionOverride = previous)
         }
     }
 
@@ -178,8 +183,9 @@ class IosPlaybackEngine internal constructor() : PlaybackEngine {
         runOnMain {
             val queue = PlayerController.queue.value
             if (target !in queue.indices || target == PlayerController.index.value) return@runOnMain
+            val previous = previousPositionForReport()
             PlayerController.setQueue(queue, target)
-            startTrack(autoplay = true, requestedStartAt = 0.0)
+            startTrack(autoplay = true, requestedStartAt = 0.0, previousPositionOverride = previous)
         }
     }
 
@@ -199,9 +205,14 @@ class IosPlaybackEngine internal constructor() : PlaybackEngine {
         val target = PlaybackSnapshotValidation.clampPosition(positionSeconds, queue[index])
         runOnMain {
             // setQueue persists the queue/index and the restored position.
+            val previous = previousPositionForReport()
             PlayerController.setQueue(queue, index, target)
             PlayerController.setPlayback(false, false)
-            startTrack(autoplay = false, requestedStartAt = target)
+            startTrack(
+                autoplay = false,
+                requestedStartAt = target,
+                previousPositionOverride = previous
+            )
         }
         return true
     }
@@ -209,6 +220,7 @@ class IosPlaybackEngine internal constructor() : PlaybackEngine {
     // MARK: - Commands (main thread only)
 
     private fun togglePlayPauseLocked() {
+        pausedForSystemInterruption = false
         val item = PlayerController.currentItem ?: return
         val current = player.currentItem
         if (failedToken == loadToken || current == null || current.status == AVPlayerItemStatusFailed) {
@@ -261,9 +273,10 @@ class IosPlaybackEngine internal constructor() : PlaybackEngine {
         val queue = PlayerController.queue.value
         val target = PlayerController.index.value + delta
         if (target !in queue.indices) return
+        val previous = previousPositionForReport()
         // Default snapshot position 0.0: the new current track starts at its beginning.
         PlayerController.setQueue(queue, target)
-        startTrack(autoplay = true, requestedStartAt = 0.0)
+        startTrack(autoplay = true, requestedStartAt = 0.0, previousPositionOverride = previous)
     }
 
     private fun seekLocked(requested: Double) {
@@ -306,6 +319,7 @@ class IosPlaybackEngine internal constructor() : PlaybackEngine {
         player.replaceCurrentItemWithPlayerItem(null)
         deactivateAudioSession()
         PlayerController.reset()
+        nowPlayingCenter.clear()
     }
 
     // MARK: - Track loading
@@ -315,9 +329,18 @@ class IosPlaybackEngine internal constructor() : PlaybackEngine {
      * the queue/index through [PlayerController.setQueue] first where needed.
      * [requestedStartAt] is only non-zero for restore, which stays paused.
      */
-    private fun startTrack(autoplay: Boolean, requestedStartAt: Double) {
+    private fun previousPositionForReport(): Double {
+        val item = PlayerController.currentItem
+        return if (item != null) livePosition(item) else PlayerController.position.value.coerceAtLeast(0.0)
+    }
+
+    private fun startTrack(
+        autoplay: Boolean,
+        requestedStartAt: Double,
+        previousPositionOverride: Double? = null
+    ) {
         val item = PlayerController.currentItem ?: return
-        val previousPosition = livePosition(item)
+        val previousPosition = previousPositionOverride ?: livePosition(item)
         val client = SessionStore.client()
         reporter.configure(client)
         reporter.stop(position = previousPosition, failed = false)
@@ -354,6 +377,7 @@ class IosPlaybackEngine internal constructor() : PlaybackEngine {
             player.replaceCurrentItemWithPlayerItem(null)
             PlayerController.setPlayback(false, false)
             PlayerController.setError("This track can't be streamed.")
+            nowPlayingCenter.clear()
             return
         }
 
@@ -372,6 +396,25 @@ class IosPlaybackEngine internal constructor() : PlaybackEngine {
         } else {
             // Restore leaves playback paused at the saved timestamp until the user presses Play.
             player.pause()
+            ensureRestoreSeekSettlesLocked(token)
+        }
+        nowPlayingCenter.update()
+    }
+
+    /**
+     * AVPlayer doesn't invoke its periodic time observer when a paused item is
+     * replaced. Poll briefly so a restored pause position is actually seeked
+     * (and shown on the lock screen) before the user presses Play.
+     */
+    private fun ensureRestoreSeekSettlesLocked(token: Long, attempt: Int = 0) {
+        if (token != loadToken) return
+        tickLocked()
+        if (attempt >= 40 || (pendingSeekSeconds == null && seekTargetSeconds == null)) return
+        dispatch_after(
+            dispatch_time(DISPATCH_TIME_NOW, 250_000_000L),
+            dispatch_get_main_queue()
+        ) {
+            ensureRestoreSeekSettlesLocked(token, attempt + 1)
         }
     }
 
@@ -495,6 +538,9 @@ class IosPlaybackEngine internal constructor() : PlaybackEngine {
                 if (finished) {
                     seekTargetSeconds = null
                     syncPositionFromPlayerLocked(token)
+                } else {
+                    seekTargetSeconds = null
+                    syncPositionFromPlayerLocked(token)
                 }
             }
         }
@@ -557,9 +603,10 @@ class IosPlaybackEngine internal constructor() : PlaybackEngine {
         val item = queue.getOrNull(index) ?: return
 
         if (index + 1 < queue.size) {
+            val previous = livePosition(item)
             // Default snapshot position 0.0 for the next track.
             PlayerController.setQueue(queue, index + 1)
-            startTrack(autoplay = true, requestedStartAt = 0.0)
+            startTrack(autoplay = true, requestedStartAt = 0.0, previousPositionOverride = previous)
             return
         }
 
@@ -614,6 +661,7 @@ class IosPlaybackEngine internal constructor() : PlaybackEngine {
         PlaybackSnapshotStore.savePosition(item.id, position)
         reporter.configure(SessionStore.client())
         reporter.stop(position = position, failed = true)
+        nowPlayingCenter.update()
     }
 
     // MARK: - Helpers
@@ -674,9 +722,9 @@ class IosPlaybackEngine internal constructor() : PlaybackEngine {
                     val option = (info[AVAudioSessionInterruptionOptionKey] as? Number)?.toLong() ?: 0L
                     if (pausedForSystemInterruption &&
                         (option and AVAudioSessionInterruptionOptionShouldResume.toLong()) != 0L) {
-                        pausedForSystemInterruption = false
                         togglePlayPauseLocked()
                     }
+                    pausedForSystemInterruption = false
                 }
             }
         }

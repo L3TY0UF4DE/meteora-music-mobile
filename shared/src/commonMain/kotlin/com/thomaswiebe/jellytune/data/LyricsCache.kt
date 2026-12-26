@@ -17,21 +17,28 @@ object LyricsCache {
 
         return coroutineScope {
             val task = async {
-                runCatching {
+                try {
                     val response = client.lyrics(track.id)
                     val document = response?.let { LyricsParser.makeDocument(it) }
                     if (document != null) LyricsResult.Found(document) else LyricsResult.NotFound
-                }.getOrElse { LyricsResult.Failed }
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    LyricsResult.Failed
+                }
             }
             tasks[track.id] = task
-            val result = task.await()
-            tasks.remove(track.id)
-            when (result) {
-                is LyricsResult.Found -> cache[track.id] = result
-                is LyricsResult.NotFound -> cache[track.id] = result
-                is LyricsResult.Failed -> Unit
+            try {
+                val result = task.await()
+                when (result) {
+                    is LyricsResult.Found -> cache[track.id] = result
+                    is LyricsResult.NotFound -> cache[track.id] = result
+                    is LyricsResult.Failed -> Unit
+                }
+                result
+            } finally {
+                if (tasks[track.id] === task) tasks.remove(track.id)
             }
-            result
         }
     }
 

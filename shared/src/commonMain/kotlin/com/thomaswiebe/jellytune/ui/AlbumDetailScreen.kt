@@ -68,10 +68,11 @@ fun AlbumDetailScreen() {
 
     var tracks by remember { mutableStateOf<List<MediaItem>>(emptyList()) }
     var state by remember { mutableStateOf<LoadState>(LoadState.Idle) }
+    var retryNonce by remember { mutableStateOf(0) }
     val queue by PlayerController.queue.collectAsState()
     val index by PlayerController.index.collectAsState()
 
-    LaunchedEffect(album.id) {
+    LaunchedEffect(album.id, retryNonce) {
         if (tracks.isNotEmpty()) return@LaunchedEffect
         state = LoadState.Loading
         val userID = SessionStore.session.value?.userID
@@ -278,6 +279,7 @@ fun AlbumDetailScreen() {
                         action = {
                             state = LoadState.Idle
                             tracks = emptyList()
+                            retryNonce += 1
                         }
                     )
                 }

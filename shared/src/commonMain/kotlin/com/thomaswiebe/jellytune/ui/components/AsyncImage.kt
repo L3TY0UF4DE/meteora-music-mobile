@@ -18,19 +18,43 @@ import io.ktor.client.request.get
 import org.jetbrains.skia.Image
 
 private object RemoteImageCache {
-    private val client = HttpClient()
-    private val cache = mutableMapOf<String, ImageBitmap>()
+    private const val MAX_CACHE_BYTES = 32L * 1024L * 1024L
 
-    fun clear() { cache.clear() }
+    private val client = HttpClient()
+    private val cache = LinkedHashMap<String, ImageBitmap>()
+    private var cacheBytes = 0L
+
+    fun clear() {
+        cache.clear()
+        cacheBytes = 0L
+    }
+
+    private fun bytes(bitmap: ImageBitmap): Long =
+        bitmap.width.toLong() * bitmap.height.toLong() * 4L
+
+    private fun put(url: String, bitmap: ImageBitmap) {
+        cache.remove(url)?.let { cacheBytes -= bytes(it) }
+        cache[url] = bitmap
+        cacheBytes += bytes(bitmap)
+        while (cacheBytes > MAX_CACHE_BYTES && cache.isNotEmpty()) {
+            val oldest = cache.keys.first()
+            val removed = cache.remove(oldest) ?: break
+            cacheBytes -= bytes(removed)
+        }
+    }
 
     suspend fun load(url: String): ImageBitmap? {
-        cache[url]?.let { return it }
+        cache[url]?.let { cached ->
+            cache.remove(url)
+            cache[url] = cached
+            return cached
+        }
         return try {
             val response = client.get(url)
             if (response.status.value !in 200..299) return null
             val bytes: ByteArray = response.body()
             val bitmap = Image.makeFromEncoded(bytes).toComposeImageBitmap()
-            cache[url] = bitmap
+            put(url, bitmap)
             bitmap
         } catch (e: Exception) {
             if (e is kotlinx.coroutines.CancellationException) throw e

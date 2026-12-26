@@ -40,6 +40,8 @@ object UpdateManager {
         private set
     var isChecking by mutableStateOf(false)
         private set
+    var automaticWhatsNewEnabled by mutableStateOf(AppSettings.shouldShowAutomaticWhatsNew())
+        private set
 
     val currentVersionName: String
         get() = AppInfo.VERSION_NAME
@@ -76,9 +78,11 @@ object UpdateManager {
                     }
                 }
 
-                if (whatsNewDue && release.version == current) {
+                if (whatsNewDue) {
                     AppSettings.setLastSeenVersion(AppInfo.VERSION_NAME)
-                    if (release.notes.isNotBlank()) whatsNew = whatsNewInfo(release)
+                    if (release.version == current && release.notes.isNotBlank()) {
+                        whatsNew = whatsNewInfo(release)
+                    }
                 }
             } catch (e: CancellationException) {
                 throw e
@@ -168,9 +172,14 @@ object UpdateManager {
         whatsNew = null
     }
 
+    fun setAutomaticWhatsNew(enabled: Boolean) {
+        AppSettings.setShowAutomaticWhatsNew(enabled)
+        automaticWhatsNewEnabled = enabled
+    }
+
     /** "Don't show again": stop automatic cards for this and future versions. */
     fun disableAutomaticWhatsNew() {
-        AppSettings.setShowAutomaticWhatsNew(false)
+        setAutomaticWhatsNew(false)
         AppSettings.setLastSeenVersion(AppInfo.VERSION_NAME)
         whatsNew = null
     }

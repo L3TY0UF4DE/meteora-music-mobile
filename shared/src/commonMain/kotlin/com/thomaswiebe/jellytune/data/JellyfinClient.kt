@@ -120,13 +120,21 @@ class JellyfinClient(
         fun normalizeServerURL(raw: String): String? {
             var address = raw.trim()
             if (address.isEmpty()) return null
-            if (!address.startsWith("http://") && !address.startsWith("https://")) {
+            if (!address.startsWith("http://", ignoreCase = true) &&
+                !address.startsWith("https://", ignoreCase = true)
+            ) {
                 address = "http://$address"
             }
-            while (address.endsWith("/")) address = address.dropLast(1)
+            val scheme = address.substringBefore("://").lowercase()
+            if (scheme != "http" && scheme != "https") return null
+            val rest = address.substringAfter("://")
+            if (rest.isEmpty() || rest.startsWith("/") || '?' in rest || '#' in rest) return null
+            if (rest.substringBefore('/').isBlank()) return null
+
+            val normalized = "$scheme://$rest".trimEnd('/')
             return runCatching {
-                val url = Url(address)
-                if (url.host.isBlank()) null else address
+                val url = Url(normalized)
+                if (url.host.isBlank()) null else normalized
             }.getOrNull()
         }
 

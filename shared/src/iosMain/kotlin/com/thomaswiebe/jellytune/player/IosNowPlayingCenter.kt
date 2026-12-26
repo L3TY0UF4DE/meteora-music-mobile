@@ -21,6 +21,10 @@ internal class IosNowPlayingCenter(private val engine: IosPlaybackEngine) {
     private val commandCenter = MPRemoteCommandCenter.sharedCommandCenter()
     private var installed = false
 
+    fun clear() {
+        infoCenter.nowPlayingInfo = null
+    }
+
     fun install() {
         if (installed) return
         installed = true

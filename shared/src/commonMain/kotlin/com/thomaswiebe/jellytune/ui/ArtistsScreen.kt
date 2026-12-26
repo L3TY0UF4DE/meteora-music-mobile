@@ -47,13 +47,15 @@ fun ArtistsScreen(onOpenArtist: (MediaItem) -> Unit, onOpenSettings: () -> Unit)
 
     val artists by library.artists.collectAsState()
     val state by library.artistsState.collectAsState()
+    val albums by library.albums.collectAsState()
+    val albumsState by library.albumsState.collectAsState()
 
     LaunchedEffect(Unit) {
         library.loadArtists()
         library.loadAlbums()
     }
 
-    val counts = library.albumCountsByArtist()
+    val counts = if (albumsState is LoadState.Loaded) library.albumCountsByArtist() else emptyMap()
 
     Column(Modifier.fillMaxSize()) {
         TabHeader("Artists", onOpenSettings)
