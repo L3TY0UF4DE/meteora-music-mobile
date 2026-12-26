@@ -1,12 +1,5 @@
 # Meteora Music Mobile
 
-> **⚠️ Very early beta testing — not ready for use.**
->
-> Meteora Music Mobile is an experimental work in progress. Expect missing
-> features, rough edges, and bugs. For a stable app today, use
-> **[Meteora Music iOS](https://github.com/L3TY0UF4DE/meteora-music-ios)** or
-> **[Meteora Music Android](https://github.com/L3TY0UF4DE/meteora-music-android)**.
-
 ## About this project
 
 Meteora Music Mobile is the unified home for both builds:
@@ -21,15 +14,18 @@ unified across platforms. The old **Meteora Music Android** GitHub repository is
 archived; its source has been moved into [`android/`](android/). It is the same
 project continuing under a new unified name and platform.
 
-The current iOS app is codenamed **Beta** and appears on-device as
-**Meteora Music Beta**. It uses its own bundle ID
-(`com.thomaswiebe.jellytune.beta`), so it can be installed alongside the stable
-Meteora Music app.
+The iOS app appears on-device as **Meteora Music Beta** and uses its own bundle
+ID (`com.thomaswiebe.jellytune.beta`), so it can be installed alongside the
+original Meteora Music app.
 
-## Help test the Beta
+The standalone [Meteora Music iOS](https://github.com/L3TY0UF4DE/meteora-music-ios)
+and [Meteora Music Android](https://github.com/L3TY0UF4DE/meteora-music-android)
+apps remain available.
 
-If you would like to help test Meteora Music Mobile, thank you! Please try the
-app and **report any bugs you can find** by opening a GitHub issue:
+## Bug reports and feedback
+
+If you find a bug or have feedback, **report any bugs you can find** by opening
+a GitHub issue:
 
 **[Report a bug on GitHub →](https://github.com/L3TY0UF4DE/meteora-music-mobile/issues)**
 
@@ -126,7 +122,7 @@ See [`android/README.md`](android/README.md) for the Android project details.
 
 ## Current state
 
-The Beta includes the shared Jellyfin client, library and session state, queue
+This release includes the shared Jellyfin client, library and session state, queue
 and queue-restore support, AVPlayer playback, lock-screen/Control Center
 controls, Search, Settings, the What’s New/update flow, snowfall, and the Santa
 minigame. Core flows have been exercised in the iOS Simulator.
@@ -134,6 +130,5 @@ minigame. Core flows have been exercised in the iOS Simulator.
 The [`android/`](android/) folder contains the same Meteora Music Android
 source that produced the existing `Meteora.Music.1.6.3.apk` Android release.
 
-The update check currently uses the Android GitHub release feed, and the app is
-not yet ready for general use. Bug reports are very welcome while this project
-is in beta.
+The update check currently uses the Android GitHub release feed. Bug reports
+are very welcome.
