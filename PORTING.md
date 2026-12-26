@@ -40,7 +40,8 @@ Separate KMP iOS port of the Android app (`meteora-music-android`).
 - [x] Runtime login, Home/library load, Restore queue, Now Playing navigation
 - [x] End-to-end playback: restore queue, advancing timer, Pause icon, automatic next-track
 - [x] iOS audio interruption/route-change handling
-- [ ] Runtime verification of search, queue editing, settings and minigame
+- [x] Runtime verification of Search (query “aurora” → 1 album + 5 songs)
+- [ ] Runtime verification of queue editing, Settings and minigame
 
 ## Toolchain
 
