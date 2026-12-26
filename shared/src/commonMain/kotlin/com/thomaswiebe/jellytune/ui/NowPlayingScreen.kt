@@ -65,8 +65,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.sp
 import com.thomaswiebe.jellytune.core.SessionStore
-import com.thomaswiebe.jellytune.platform.AudioOutputSwitcher
-import com.thomaswiebe.jellytune.platform.AudioOutputSwitchResult
+import com.thomaswiebe.jellytune.platform.AudioOutputPickerButton
 import com.thomaswiebe.jellytune.core.AppSettings
 import com.thomaswiebe.jellytune.data.LyricsCache
 import com.thomaswiebe.jellytune.data.LyricsDocument
@@ -569,29 +568,7 @@ private fun VolumeControl() {
             tint = Color.White.copy(alpha = 0.55f),
             modifier = Modifier.size(16.dp)
         )
-        Box(
-            modifier = Modifier
-                .size(34.dp)
-                .clip(CircleShape)
-                .background(Color.White.copy(alpha = 0.10f))
-                .clickable {
-                    when (AudioOutputSwitcher.open()) {
-                        AudioOutputSwitchResult.SYSTEM_SWITCHER -> Unit
-                        AudioOutputSwitchResult.BLUETOOTH_SETTINGS ->
-                            feedback.show("Choose audio output in Control Center")
-                        AudioOutputSwitchResult.UNAVAILABLE ->
-                            feedback.show("Audio output switching isn't available yet")
-                    }
-                },
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                Icons.Filled.Devices,
-                contentDescription = "Change audio output",
-                tint = ThemeColors.accentBright,
-                modifier = Modifier.size(17.dp)
-            )
-        }
+        AudioOutputPickerButton(Modifier.size(34.dp))
     }
 }
 
