@@ -34,6 +34,7 @@ actual fun AudioOutputPickerButton(modifier: Modifier) {
                     tintColor = platform.UIKit.UIColor.whiteColor
                     activeTintColor = platform.UIKit.UIColor.whiteColor
                     prioritizesVideoDevices = false
+                    overrideUserInterfaceStyle = platform.UIKit.UIUserInterfaceStyle.UIUserInterfaceStyleDark
                     backgroundColor = platform.UIKit.UIColor.clearColor
                     opaque = false
                 }

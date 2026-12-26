@@ -22,6 +22,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import com.thomaswiebe.jellytune.platform.stopLaunchChime
+import com.thomaswiebe.jellytune.platform.playLaunchChime
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -53,6 +56,11 @@ import kotlinx.coroutines.delay
 @Composable
 fun LaunchSplash(onFinished: () -> Unit) {
     val reveal = remember { Animatable(0f) }
+
+    DisposableEffect(Unit) {
+        playLaunchChime()
+        onDispose { stopLaunchChime() }
+    }
     val transition = rememberInfiniteTransition(label = "launch")
 
     val breathe by transition.animateFloat(
