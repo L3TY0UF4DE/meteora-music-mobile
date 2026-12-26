@@ -20,6 +20,8 @@ Separate KMP iOS port of the Android app (`meteora-music-android`).
 - [x] Lyrics parser/cache and Fmt time formatter
 - [x] Player controller/state (shared PlaybackEngine abstraction)
 - [ ] iOS AVPlayer-based PlaybackEngine implementation
+- [x] Shared PlaybackReporter (KMP clock/Random)
+- [x] Shared Android theme + AppBackground (Compose Multiplatform)
 - [ ] UI screens (Home, Albums, Artists, Songs, Search, Album/Artist detail, Now Playing, Queue, Settings)
 - [ ] Santa minigame, snowfall, What’s New, update flow
 - [x] Shared AppSettings preferences with iOS NSUserDefaults actual
