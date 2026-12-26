@@ -50,7 +50,10 @@ kotlin {
         val iosSimulatorArm64Main by getting
         val iosMain by creating {
             dependsOn(commonMain)
-            dependencies { implementation("io.ktor:ktor-client-darwin:2.3.12") }
+            dependencies {
+                implementation("io.ktor:ktor-client-darwin:2.3.12")
+                implementation("com.russhwolf:multiplatform-settings:1.2.0")
+            }
             iosX64Main.dependsOn(this)
             iosArm64Main.dependsOn(this)
             iosSimulatorArm64Main.dependsOn(this)

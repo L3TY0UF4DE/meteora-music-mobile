@@ -28,8 +28,13 @@ object SessionStore {
     val session: StateFlow<JellyfinSession?> = _session.asStateFlow()
 
     init {
-        _session.value = PlatformSettings.getString(KEY_SESSION)?.let { raw ->
-            runCatching { json.decodeFromString<JellyfinSession>(raw) }.getOrNull()
+        val raw = CredentialStore.load() ?: PlatformSettings.getString(KEY_SESSION)?.also { legacy ->
+            // One-time migration from the pre-Keychain Beta builds.
+            CredentialStore.save(legacy)
+            PlatformSettings.remove(KEY_SESSION)
+        }
+        _session.value = raw?.let { stored ->
+            runCatching { json.decodeFromString<JellyfinSession>(stored) }.getOrNull()
         }
     }
 
@@ -38,12 +43,12 @@ object SessionStore {
 
     fun signIn(newSession: JellyfinSession) {
         _session.value = newSession
-        PlatformSettings.putString(KEY_SESSION, json.encodeToString(newSession))
+        CredentialStore.save(json.encodeToString(newSession))
     }
 
     fun signOut() {
         _session.value = null
-        PlatformSettings.remove(KEY_SESSION)
+        CredentialStore.delete()
     }
 
     suspend fun refreshServerInfo() {
