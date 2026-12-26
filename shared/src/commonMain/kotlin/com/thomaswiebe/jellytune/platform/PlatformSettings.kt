@@ -15,4 +15,5 @@ expect object PlatformSettings {
     fun putLong(key: String, value: Long)
 
     fun remove(key: String)
+    fun nowMillis(): Long
 }

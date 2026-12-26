@@ -1,6 +1,8 @@
 package com.thomaswiebe.jellytune.platform
 
 import platform.Foundation.NSUserDefaults
+import kotlinx.cinterop.ExperimentalForeignApi
+import platform.posix.time
 
 actual object PlatformSettings {
     private val defaults: NSUserDefaults get() = NSUserDefaults.standardUserDefaults
@@ -27,4 +29,7 @@ actual object PlatformSettings {
     actual fun putLong(key: String, value: Long) = defaults.setInteger(value, forKey = key)
 
     actual fun remove(key: String) = defaults.removeObjectForKey(key)
+
+    @OptIn(ExperimentalForeignApi::class)
+    actual fun nowMillis(): Long = time(null).toLong() * 1000L
 }
