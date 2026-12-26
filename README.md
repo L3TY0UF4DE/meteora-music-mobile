@@ -1,26 +1,116 @@
-# Meteora Music Beta
+# Meteora Music Mobile
 
-A separate Kotlin Multiplatform / Compose Multiplatform iOS port of the Android Meteora Music app.
+> **⚠️ Very early beta testing — not ready for use.**
+>
+> Meteora Music Mobile is an experimental work in progress. Expect missing
+> features, rough edges, and bugs. For a stable app today, use
+> **[Meteora Music iOS](https://github.com/L3TY0UF4DE/meteora-music-ios)** or
+> **[Meteora Music Android](https://github.com/L3TY0UF4DE/meteora-music-android)**.
 
-- App name: **Meteora Music Beta**
-- Bundle ID: `com.thomaswiebe.jellytune.beta`
-- Codename: `beta`
-- This project is intentionally separate from Meteora Music; it must not replace the original app.
+## About this project
 
-## Status
+Meteora Music Mobile is a Kotlin Multiplatform / Compose Multiplatform project
+for iOS. Its iOS build is based on the Android build in an attempt to combine
+both apps into a shared codebase, making development easier and the experience
+more unified across platforms.
 
-The Android app's shared logic, screens, and iOS platform integration are ported to
-Kotlin Multiplatform + Compose Multiplatform for iOS.
+The current iOS app is codenamed **Beta** and appears on-device as
+**Meteora Music Beta**. It uses its own bundle ID
+(`com.thomaswiebe.jellytune.beta`), so it can be installed alongside the stable
+Meteora Music app.
 
-Verified on the iOS simulator: login against the test Jellyfin server, Home/library,
-Search, Settings, Santa game, queue sheet, Restore queue, AVPlayer playback,
-advancing timer, and automatic next-track playback.
+## Help test the Beta
 
-## Development notes
+If you would like to help test Meteora Music Mobile, thank you! Please try the
+app and **report any bugs you can find** by opening a GitHub issue:
 
-- Run `./gradlew :shared:compileKotlinIosSimulatorArm64` to type-check the shared iOS code.
-- Build the app with `xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -configuration Debug -sdk iphonesimulator`.
-- Debug auto-login can be launched with `METEORA_SERVER`, `METEORA_USER`, and `METEORA_PASS` environment variables.
-- The update/What's New feed mirrors the Android app (GitHub releases for `meteora-music-android`).
-- iOS-specific integrations include AVPlayer playback, AVRoutePickerView, lock-screen metadata,
-  remote transport controls, AVAudioSession interruption handling, and Keychain session storage.
+**[Report a bug on GitHub →](https://github.com/L3TY0UF4DE/meteora-music-mobile/issues)**
+
+Helpful reports include what you did, what you expected, what happened instead,
+your iPhone/iOS version, and a screenshot or screen recording when possible.
+
+## Building for iOS
+
+### Requirements
+
+- macOS with Xcode (the current build was verified with Xcode 27.3)
+- JDK 21
+- Android SDK platform 34 — the shared Gradle module still has its Android
+  target while both codebases are being combined
+- An Apple development team for running on a physical iPhone
+
+### 1. Clone the repository
+
+```sh
+git clone https://github.com/L3TY0UF4DE/meteora-music-mobile.git
+cd meteora-music-mobile
+```
+
+### 2. Set up the toolchain
+
+```sh
+export JAVA_HOME=/opt/homebrew/opt/openjdk@21   # example: Apple silicon Homebrew
+export ANDROID_HOME="$HOME/Library/Android/sdk"
+export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
+export PATH="$JAVA_HOME/bin:$PATH"
+```
+
+### 3. Compile the shared iOS code
+
+```sh
+./gradlew :shared:compileKotlinIosSimulatorArm64
+```
+
+### 4. Run in the iOS Simulator
+
+Open the Xcode project, select the **iosApp** scheme and an iPhone simulator,
+then press Run:
+
+```sh
+open iosApp/iosApp.xcodeproj
+```
+
+Or build it from the command line:
+
+```sh
+xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp \
+  -configuration Debug -sdk iphonesimulator \
+  -destination 'generic/platform=iOS Simulator' \
+  -derivedDataPath build/ios-derived build
+```
+
+### 5. Build for a physical iPhone
+
+Edit [iosApp/Configuration/Config.xcconfig](iosApp/Configuration/Config.xcconfig)
+and set `TEAM_ID` to your Apple developer team. Change `BUNDLE_ID` if your team
+needs a different one. You can then select your iPhone in Xcode and press Run.
+
+For a command-line device build, connect and unlock the iPhone, then run:
+
+```sh
+xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp \
+  -configuration Debug -destination 'platform=iOS,id=<UDID>' \
+  -derivedDataPath build/device -allowProvisioningUpdates \
+  OTHER_SWIFT_FLAGS=-disable-sandbox build
+
+xcrun devicectl device install app --device <UDID> \
+  "build/device/Build/Products/Debug-iphoneos/Meteora Music Beta.app"
+
+xcrun devicectl device process launch --device <UDID> --terminate-existing \
+  com.thomaswiebe.jellytune.beta
+```
+
+On first launch, allow **Local Network** access when iOS asks — it is needed to
+reach a Jellyfin server on your LAN. The app connects to your Jellyfin server at
+sign-in.
+
+## Current state
+
+The Beta includes the shared Jellyfin client, library and session state, queue
+and queue-restore support, AVPlayer playback, lock-screen/Control Center
+controls, Search, Settings, the What’s New/update flow, snowfall, and the Santa
+minigame. Core flows have been exercised in the iOS Simulator.
+
+The update check currently uses the Android GitHub release feed, and the app is
+not yet ready for general use. Bug reports are very welcome while this project
+is in beta.
