@@ -13,7 +13,7 @@ Separate KMP iOS port of the Android app (`meteora-music-android`).
 - [x] Distinct app name and bundle ID
 - [x] iOS Kotlin compilation succeeds
 - [x] Shared Jellyfin models (`commonMain`)
-- [ ] Shared Jellyfin client
+- [x] Shared Jellyfin client (Ktor, commonMain)
 - [ ] Library store and session persistence
 - [ ] Player controller and playback state
 - [ ] UI screens (Home, Albums, Artists, Songs, Search, Album/Artist detail, Now Playing, Queue, Settings)
