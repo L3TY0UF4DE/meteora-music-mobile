@@ -24,7 +24,8 @@ Separate KMP iOS port of the Android app (`meteora-music-android`).
 - [x] Shared Android theme + AppBackground (Compose Multiplatform)
 - [x] Shared Navigation, Snowfall, SantaGameLogic, Components, QueueMenu/QueueFeedback
 - [x] Shared library screens: Home, Albums, Artists, Songs, Search, Album/Artist detail
-- [ ] Now Playing, QueueSheet, Settings and remaining dialogs
+- [x] Shared QueueSheet, SantaGameDialog, HolidayGreeting
+- [ ] Now Playing, Settings and remaining dialogs
 - [ ] Main app root/navigation host wiring and replace template App screen
 - [ ] Santa minigame, snowfall, What’s New, update flow
 - [x] Shared AppSettings preferences with iOS NSUserDefaults actual

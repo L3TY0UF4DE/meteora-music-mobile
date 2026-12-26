@@ -1,0 +1,58 @@
+
+> Configure project :shared
+w: The Default Kotlin Hierarchy Template was not applied to 'project ':shared'':
+Explicit .dependsOn() edges were configured for the following source sets:
+[iosArm64Main, iosMain, iosSimulatorArm64Main, iosX64Main]
+
+Consider removing dependsOn-calls or disabling the default template by adding
+    'kotlin.mpp.applyDefaultHierarchyTemplate=false'
+to your gradle.properties
+
+Learn more about hierarchy templates: https://kotl.in/hierarchy-template
+
+
+> Task :shared:checkKotlinGradlePluginConfigurationErrors
+
+> Task :shared:compileKotlinIosSimulatorArm64 FAILED
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/QueueSheet.kt:23:35 Unresolved reference: HorizontalDivider
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/QueueSheet.kt:52:42 Unresolved reference: instance
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/QueueSheet.kt:155:25 Unresolved reference: HorizontalDivider
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/SantaGameDialog.kt:26:40 Unresolved reference: automirrored
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/SantaGameDialog.kt:27:40 Unresolved reference: automirrored
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/SantaGameDialog.kt:80:17 Unresolved reference: lifecycle
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/SantaGameDialog.kt:81:17 Unresolved reference: lifecycle
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/SantaGameDialog.kt:82:17 Unresolved reference: lifecycle
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/SantaGameDialog.kt:101:13 Cannot find a parameter with this name: decorFitsSystemWindows
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/SantaGameDialog.kt:122:26 Unresolved reference: LocalLifecycleOwner
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/SantaGameDialog.kt:123:20 Not enough information to infer type variable T
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/SantaGameDialog.kt:123:20 Property delegate must have a 'getValue(Nothing?, KProperty<*>)' method. None of the following functions is suitable: 
+public inline operator fun <T> State<???>.getValue(thisObj: Any?, property: KProperty<*>): ??? defined in androidx.compose.runtime
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/SantaGameDialog.kt:124:72 Unresolved reference: Lifecycle
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/SantaGameDialog.kt:127:24 Unresolved reference: LifecycleEventObserver
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/SantaGameDialog.kt:127:49 Cannot infer a type for this parameter. Please specify it explicitly.
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/SantaGameDialog.kt:127:52 Cannot infer a type for this parameter. Please specify it explicitly.
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/SantaGameDialog.kt:129:17 Unresolved reference: Lifecycle
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/SantaGameDialog.kt:130:17 Unresolved reference: Lifecycle
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/SantaGameDialog.kt:310:26 Unresolved reference: AutoMirrored
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/SantaGameDialog.kt:317:26 Unresolved reference: AutoMirrored
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':shared:compileKotlinIosSimulatorArm64'.
+> Compilation finished with errors
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 1s
+2 actionable tasks: 2 executed
