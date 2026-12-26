@@ -1,0 +1,46 @@
+
+> Configure project :shared
+w: The Default Kotlin Hierarchy Template was not applied to 'project ':shared'':
+Explicit .dependsOn() edges were configured for the following source sets:
+[iosArm64Main, iosMain, iosSimulatorArm64Main, iosX64Main]
+
+Consider removing dependsOn-calls or disabling the default template by adding
+    'kotlin.mpp.applyDefaultHierarchyTemplate=false'
+to your gradle.properties
+
+Learn more about hierarchy templates: https://kotl.in/hierarchy-template
+
+
+> Task :shared:checkKotlinGradlePluginConfigurationErrors
+
+> Task :shared:compileKotlinIosSimulatorArm64 FAILED
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/NowPlayingScreen.kt:30:40 Unresolved reference: automirrored
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/NowPlayingScreen.kt:31:40 Unresolved reference: automirrored
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/NowPlayingScreen.kt:32:40 Unresolved reference: automirrored
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/NowPlayingScreen.kt:387:21 Cannot find a parameter with this name: sliderState
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/NowPlayingScreen.kt:390:21 No value passed for parameter 'sliderPositions'
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/NowPlayingScreen.kt:534:19 Unresolved reference: AutoMirrored
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/NowPlayingScreen.kt:555:21 Cannot find a parameter with this name: sliderState
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/NowPlayingScreen.kt:558:21 No value passed for parameter 'sliderPositions'
+e: file:///Users/thomaswiebe/Documents/deepseek-harness/default-workspace/meteora-music-beta/shared/src/commonMain/kotlin/com/thomaswiebe/jellytune/ui/NowPlayingScreen.kt:567:19 Unresolved reference: AutoMirrored
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':shared:compileKotlinIosSimulatorArm64'.
+> Compilation finished with errors
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 1s
+2 actionable tasks: 2 executed
